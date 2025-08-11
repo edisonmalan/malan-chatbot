@@ -1,0 +1,47 @@
+<div class="chat-container">
+  <div class="header">Malan Chatbot</div>
+
+  <div class="messages" #messagesContainer>
+    <div *ngFor="let msg of messages" class="message" [ngClass]="msg.from">
+      <div class="meta">
+        <small>{{ msg.from === 'bot' ? 'Asistente' : 'Tú' }}</small>
+        <small class="time">{{ msg.timestamp | date:'shortTime' }}</small>
+      </div>
+
+      <ng-container [ngSwitch]="msg.type">
+        <div *ngSwitchCase="'text'" class="bubble">{{ msg.text }}</div>
+        <div *ngSwitchCase="'image'" class="bubble image-bubble">
+          <img [src]="msg.imageDataUrl" alt="imagen enviada" />
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="composer">
+    <div class="preview" *ngIf="selectedPreview">
+      <img [src]="selectedPreview" alt="preview" />
+      <button class="btn-remove" (click)="removeSelectedImage()">✕</button>
+    </div>
+
+    <input
+      type="text"
+      placeholder="Escribe tu mensaje..."
+      [(ngModel)]="inputText"
+      (keyup.enter)="sendMessage()"
+    />
+
+    <label class="file-label" title="Subir imagen">
+      📷
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+        hidden
+      />
+    </label>
+
+    <button (click)="sendMessage()" [disabled]="sending">
+      {{ sending ? 'Enviando...' : 'Enviar' }}
+    </button>
+  </div>
+</div>

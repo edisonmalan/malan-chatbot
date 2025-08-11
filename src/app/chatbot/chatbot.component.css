@@ -1,0 +1,188 @@
+/* Contenedor principal con tamaño fijo y sombra */
+.chat-container {
+  max-width: 600px;
+  height: 80vh;
+  margin: 30px auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header con color vibrante y texto centrado */
+.header {
+  padding: 15px 20px;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: white;
+  background: linear-gradient(45deg, #3b82f6, #2563eb);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  user-select: none;
+}
+
+/* Contenedor de mensajes con scroll y padding */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background-color: #f5f7fa;
+  scroll-behavior: smooth;
+}
+
+/* Cada mensaje */
+.message {
+  max-width: 70%;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  word-wrap: break-word;
+}
+
+/* Mensajes del usuario alineados a la derecha */
+.message.user {
+  margin-left: auto;
+  align-items: flex-end;
+}
+
+/* Metadata del mensaje: usuario y hora */
+.meta {
+  font-size: 11px;
+  color: #7c8798;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Burbuja del texto */
+.bubble {
+  background: #e4e9f2;
+  padding: 12px 16px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  font-size: 14px;
+  line-height: 1.4;
+  user-select: text;
+  white-space: pre-wrap;
+}
+
+/* Burbuja usuario con color personalizado */
+.message.user .bubble {
+  background: #3b82f6;
+  color: white;
+}
+
+/* Imagen dentro de burbuja con tamaño fijo y recortado */
+.image-bubble img {
+  max-width: 250px;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  user-select: none;
+}
+
+/* Contenedor de composición: input, botones, preview */
+.composer {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  border-top: 1px solid #ddd;
+  gap: 12px;
+  background: white;
+}
+
+/* Campo texto ocupa todo el espacio disponible */
+.composer input[type='text'] {
+  flex-grow: 1;
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 1px solid #cbd5e1;
+  font-size: 15px;
+  outline-offset: 2px;
+  transition: border-color 0.3s;
+}
+
+.composer input[type='text']:focus {
+  border-color: #3b82f6;
+}
+
+/* Label para input file, con ícono y cursor pointer */
+.file-label {
+  cursor: pointer;
+  font-size: 26px;
+  user-select: none;
+  color: #3b82f6;
+  transition: color 0.3s;
+}
+
+.file-label:hover {
+  color: #2563eb;
+}
+
+/* Botón enviar */
+.composer button {
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: none;
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(59,130,246,0.5);
+  transition: background-color 0.3s;
+}
+
+.composer button:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+.composer button:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+/* Previsualización de imagen: tamaño fijo y con botón para eliminar */
+.preview {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Botón para eliminar previsualización, sobre la imagen */
+.btn-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(239, 68, 68, 0.85);
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  text-align: center;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.btn-remove:hover {
+  background: rgba(220, 38, 38, 1);
+}
