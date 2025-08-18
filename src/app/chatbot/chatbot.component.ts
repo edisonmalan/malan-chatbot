@@ -2,11 +2,12 @@ import { Component, ElementRef, OnInit, ViewChild, AfterViewChecked } from '@ang
 import { ChatbotService, Message } from './chatbot.service';
 import { CommonModule } from '@angular/common';       
 import { FormsModule } from '@angular/forms';  
+import { HttpClientModule } from '@angular/common/http'; 
 
 @Component({
   selector: 'app-chatbot',
   standalone: true,  
-  imports: [CommonModule, FormsModule], 
+  imports: [CommonModule, FormsModule, HttpClientModule], 
   templateUrl: './chatbot.component.html',
   styleUrls: ['./chatbot.component.css']
 })
@@ -83,30 +84,25 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
 
   async sendMessage() {
     if (this.sending) return;
-
     if (!this.inputText.trim() && !this.selectedPreview) return;
 
     this.sending = true;
 
-    let userMessage: Message;
-
-    if (this.selectedPreview) {
-      userMessage = {
-        id: this.generateId(),
-        from: 'user',
-        type: 'image',
-        imageDataUrl: this.selectedPreview,
-        timestamp: Date.now()
-      };
-    } else {
-      userMessage = {
-        id: this.generateId(),
-        from: 'user',
-        type: 'text',
-        text: this.inputText.trim(),
-        timestamp: Date.now()
-      };
-    }
+    let userMessage: Message = this.selectedPreview
+      ? {
+          id: this.generateId(),
+          from: 'user',
+          type: 'image',
+          imageDataUrl: this.selectedPreview,
+          timestamp: Date.now()
+        }
+      : {
+          id: this.generateId(),
+          from: 'user',
+          type: 'text',
+          text: this.inputText.trim(),
+          timestamp: Date.now()
+        };
 
     this.messages.push(userMessage);
     this.saveMessages();
@@ -116,6 +112,8 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
 
     try {
       const botReply = await this.chatbotService.getBotResponse(userMessage);
+      console.log("Respuesta cruda del backend:", botReply);
+
       this.messages.push(botReply);
       this.saveMessages();
     } finally {

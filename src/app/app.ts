@@ -1,14 +1,15 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { ChatbotComponent } from './chatbot/chatbot.component';
 
 @Component({
   selector: 'app-root',
-  standalone: true,  
-  imports: [RouterOutlet,FormsModule],
+  standalone: true,
+  imports: [FormsModule, HttpClientModule, ChatbotComponent],
   templateUrl: './app.html',
-   styleUrls: ['./app.css'] 
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('malan-chatbot');
+  readonly title = signal('malan-chatbot');
 }
